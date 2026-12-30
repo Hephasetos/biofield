@@ -12,9 +12,47 @@
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
 </defs></svg>
-<header><div class="wrap flex"><a class="brand" href="#home"><svg><use href="#logo"/></svg>BIOFIELD</a><nav id="nav"><a href="#world">월드 소개</a><a href="#guide">설치 가이드</a><button onclick="showInfo(2)">업데이트</button><a href="#faq">FAQ</a></nav><a class="btn small" href="#download"><svg><use href="#down"/></svg>런처 다운로드</a><button id="menu" aria-label="메뉴" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<header><div class="wrap flex"><a class="brand" href="#home"><svg><use href="#logo"/></svg>BIOFIELD</a><nav id="nav"><a href="#live">서버 · 시세</a><a href="#world">월드 소개</a><a href="#guide">설치 가이드</a><button onclick="showInfo(2)">업데이트</button><a href="#faq">FAQ</a></nav><a class="btn small" href="#download"><svg><use href="#down"/></svg>런처 다운로드</a><button id="menu" aria-label="메뉴" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
 <main><section class="hero" id="download"><div class="wrap intro"><div class="tag">CAMPUS  /  COBBLEMON</div><h1>BIOFIELD</h1><h2>우리들의 포켓몬 월드</h2><p>친구와 함께 야생을 탐험하고, 나만의 팀을 키워 보세요.</p><div class="row"><a class="btn dl" href="https://github.com/Hephasetos/biofield-updates/releases/download/campus-launcher-v1/Campus_Setup.exe"><svg><use href="#down"/></svg>런처 다운로드</a><a class="btn ghost" href="#guide">설치 가이드 <svg><use href="#arrow"/></svg></a></div><div class="notes">Windows 64-bit<span>·</span>Minecraft Java 1.21.1<span>·</span>Fabric</div></div></section>
 <div class="wrap"><div class="cards" id="world"></div>
+<style>
+#live{margin-top:56px;background:#131b2b;border:1px solid #28354a;padding:28px;border-radius:20px}#live .flex{justify-content:space-between;flex-wrap:wrap;gap:10px}#live h2{font-size:25px}#live small{color:#abbad0}#status{color:#83f2d0;font-weight:bold}#filters{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 15px}#filters button,#live input,#live select{background:#202b41;color:white;border-radius:9px;padding:8px 14px;border:0;font-size:14px}#filters button[aria-pressed=true]{background:#80f2d0;color:#092726;font-weight:bold}#live input{margin-left:auto;width:180px}#list{overflow:auto;max-height:380px}#list table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}#list td,#list th{padding:11px 8px;text-align:right;border-bottom:1px solid #ffffff12}#list th{position:sticky;top:0;background:#182339;color:#a7b7ce}#list :is(td,th):first-child{text-align:left}#list p{padding:24px 0;text-align:center}#live .bottom{margin-top:15px;font-size:13px;color:#a0aec4}@media(max-width:700px){#live{padding:14px}#filters button{padding:7px 10px}#live input{margin:0;width:50%;flex:1}#list table{font-size:12px}#list td,#list th{padding:10px 3px}#list td:not(:first-child){white-space:nowrap}nav.open{font-size:12px}}
+</style>
+<section id="live"><div class="flex"><h2>서버 현황과 시세</h2><span id="status">서버 확인 중…</span></div><small id="stamp"></small>
+<div id="filters"><input type="search" aria-label="품목 검색" placeholder="품목 검색"><select aria-label="정렬"><option>기본 순서</option><option>판매가 높은 순</option><option>상승률 높은 순</option></select></div>
+<div id="list"></div><div class="flex bottom"><span>시세 갱신 · 매시 정각과 30분 (한국 시간)</span><button id="again">새로고침 ↻</button></div></section>
+<script>
+(()=>{
+const url='https://biofield-live.ghdcksdml123.workers.dev/live',catalog=[["밀", "당근", "감자", "비트", "호박", "수박", "사탕수수", "선인장", "아티초크", "아스파라거스", "피망", "검은콩", "블랙베리", "블루베리", "브로콜리", "양배추", "캔털루프 멜론", "콜리플라워", "샐러리", "커피", "옥수수", "크랜베리", "오이", "까치밥나무 열매", "가지", "딱총나무 열매", "마늘", "포도", "완두콩", "파", "허니듀 멜론", "홉", "케일", "키위", "리크", "상추", "올리브", "양파", "땅콩", "파인애플", "무", "산딸기", "루바브", "쌀", "루타바가", "선인장 열매", "시금치", "스콰쉬 호박", "딸기", "고구마", "토마티요", "토마토", "순무", "마", "애호박", "귀리", "머스타드", "후추", "강황", "생강", "바질", "칠레고추", "보리", "대두", "차"], ["석탄", "구리 원석", "철 원석", "금 원석", "철 주괴", "금 주괴", "레드스톤", "청금석", "다이아몬드", "에메랄드"], ["참나무 원목", "가문비나무 원목", "자작나무 원목", "정글나무 원목", "아카시아나무 원목", "짙은 참나무 원목", "맹그로브나무 원목", "벚나무 원목"], ["대구", "연어", "열대어", "호박석어", "멸치", "잿농어", "기반암벌레", "검정크래피", "블루길", "북미곤들매기", "잉어", "동굴지느러미기개", "동굴장어", "깊은바리", "타버린 비단잉어", "진주비늘치", "넙치", "백열벌레", "큰입배스", "고등어", "용암고등어", "농어", "창백한 곤봉고기", "꼬치고기", "무지개송어", "적색퉁돔", "그림자퉁돔", "잠잉어", "작은입배스", "스누크", "다랑어", "하얀크래피", "옐로우퍼치", "복어", "심연아귀", "엔젤피쉬", "아귀", "블루 네온피쉬", "메기", "후렴대구", "수정새우", "심청어", "점적석 다터", "엔더 글라이더", "눈깔망댕이", "발광어", "구피", "철 테트라", "심판어", "청금석 샛비늘치", "흑요석 꼬치고기", "제비꽃잉어", "용암다랑어", "월아이", "피라루쿠", "기반테트라", "꽃잎배스", "진홍앨퉁이", "수정화한 잉어", "날라댕기는 양말", "겉날송어", "다한증 걸린 넙치", "도금된 송사리", "지옥불구피", "발광해파리", "만새기", "대왕쥐가오리", "신기루메기", "네프로실루", "오다리문어", "적색 40호", "돛새치", "모래뱀상어", "슬라임연어", "영혼비늘치", "포자고기", "철갑상어", "청새치", "복수치", "뒤틀린 구피", "부패비늘치", "물가시치", "타오르는 청새치", "황소상어", "갈라진장어", "어둠포식자", "메아릿퉁돔", "백상아리", "대왕쥐와이번", "화성앵무조개", "월안어", "해왕의 비단잉어", "명왕의 살인달팽이", "토성갑오징어", "그림자상어", "도둑오징어", "태양의 인장", "우라니아의 물고기", "바람배스", "시조어", "실러캔스", "데빌스 홀 펍피쉬", "용어", "미다스고기", "별똥별가사리", "공허의 갑시자"]],el=s=>document.querySelector('#live '+s),list=el('#list'),field=el('input'),sort=el('select')
+let group=0,info=null,busy=false,failed=false
+const groups=['작물','광물','목재','물고기']
+groups.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{group=i;field.value='';list.scrollTop=0;render()};field.before(b)})
+function render(){
+ el('#filters').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',group===i))
+ const stale=!info?.at||Date.now()-info.at>60000||failed
+ const on=info?.online
+ el('#status').textContent=stale?'연결 확인 중':on===true?'● 온라인   '+info.count+' / '+info.max+'명':on===false?'○ 오프라인':'상태 확인 불가'
+ el('#status').style.color=!stale&&on?'#82f3d3':'#bec8df'
+ el('#stamp').textContent=info?.at?'마지막 수신 '+new Date(info.at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST'+(stale?' · 갱신 지연':''):'서버에서 데이터를 기다리고 있어요.'
+ const msg=t=>list.innerHTML='<p>'+t+'</p>'
+ if(!info?.data?.length)return msg('아직 수신한 시세가 없어요.')
+ if(info.data.length!==189||stale||!on||info.epoch!==Math.floor(Date.now()/1800000))return msg('현재 시세를 확인할 수 없어요. 다음 수신을 기다려 주세요.')
+ let offset=catalog.slice(0,group).flat().length
+ let rows=catalog[group].map((n,i)=>{let [s,p,b]=info.data[offset+i];return {n,s,b,r:100*(s-p)/p}}).filter(x=>x.n.includes(field.value.trim()))
+ if(sort.selectedIndex)rows.sort((a,b)=>sort.selectedIndex===1?b.s-a.s:b.r-a.r)
+ if(!rows.length)return msg('검색 결과가 없어요.')
+ let scroll=list.scrollTop
+ list.innerHTML='<table><thead><tr><th>품목</th><th>판매가</th><th>구매가</th><th>등락률</th></tr></thead><tbody>'+rows.map(({n,s,b,r})=>'<tr><td>'+n+'</td><td>'+Number(s).toLocaleString()+'원</td><td>'+Number(b).toLocaleString()+'원</td><td style="color:'+(r>0?'#ff909c':r<0?'#81bfff':'#aebbd2')+'">'+(r>0?'+':'')+r.toFixed(1)+'%</td></tr>').join('')+'</tbody></table>'
+ list.scrollTop=scroll
+}
+async function refresh(){
+ if(busy||document.hidden)return
+ busy=true
+ try{if(!url.startsWith('https://'))throw Error();let res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error();info=await res.json();failed=false}catch{failed=true}finally{busy=false;render()}
+}
+field.oninput=sort.onchange=render;el('#again').onclick=refresh;document.addEventListener('visibilitychange',refresh);render();refresh();setInterval(refresh,15000)
+})()
+</script>
 <section class="section" id="guide"><div class="tag">GET STARTED</div><h2>처음 오셨나요?</h2><article><div><ol>
 <li><h3>런처 설치</h3><p>Windows PC에서 Campus_Setup.exe를 다운로드하고 실행해 주세요.</p></li>
 <li><h3>Microsoft 로그인</h3><p>바탕화면의 Campus Auto를 열고 Minecraft Java Edition을 보유한 계정으로 로그인하세요.</p></li>
